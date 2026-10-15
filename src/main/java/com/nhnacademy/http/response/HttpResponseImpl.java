@@ -24,8 +24,14 @@ public class HttpResponseImpl implements HttpResponse {
     //TODO#4 HttpResponse를 구현 합니다.
 
     private final Socket socket;
+    // 기본 문자 인코딩은 utf-8
+    private String charset = "utf-8";
 
     public HttpResponseImpl(Socket socket) {
+        // socket null check
+        if (Objects.isNull(socket)) {
+            throw new IllegalArgumentException("socket is null");
+        }
         this.socket = socket;
     }
 
@@ -36,16 +42,18 @@ public class HttpResponseImpl implements HttpResponse {
         // 예를 들어, 파일이나 네트워크 소켓에 데이터를 효율적으로 저장하거나 전송할 때 유용하게 사용할 수 있습니다.
         // https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/io/DataOutputStream.html
 
-        return null;
+        // socket의 OutputStream을 DataOutputStream으로 감싸고, 설정된 charset으로 문자를 쓰는 PrintWriter를 반환
+        DataOutputStream dataOutputStream = new DataOutputStream(socket.getOutputStream());
+        return new PrintWriter(dataOutputStream, false, Charset.forName(getCharacterEncoding()));
     }
 
     @Override
     public void setCharacterEncoding(String charset) {
-
+        this.charset = charset;
     }
 
     @Override
     public String getCharacterEncoding() {
-        return null;
+        return charset;
     }
 }

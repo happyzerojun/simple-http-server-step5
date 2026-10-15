@@ -62,28 +62,32 @@ class HttpRequestImplTest {
     @DisplayName("getMethod() = GET")
     void getMethod() {
         //TODO#101 request method를 검증 합니다.
-
+        // 요청 라인의 첫 토큰(GET)이 method로 파싱되었는지 확인
+        assertEquals("GET", request.getMethod());
     }
 
     @Test
     @DisplayName("getParameterById : id=marco")
     void getParameterById() {
         //TODO#102 id queryString을 검증 합니다.
-
+        // ?id=marco -> getParameter("id") == "marco"
+        assertEquals("marco", request.getParameter("id"));
     }
 
     @Test
     @DisplayName("getParameterByName : name=마르코")
     void getParameterByName() {
         //TODO#103 name queryString을 검증 합니다.
-
+        // 한글 값도 UTF-8로 정상 파싱되는지 확인
+        assertEquals("마르코", request.getParameter("name"));
     }
 
     @Test
     @DisplayName("getParameterByAge : age=40")
     void getParameterByAge() {
         //TODO#104 age queryString을 검증 합니다.
-
+        // parameter는 String으로 저장되므로 "40"과 비교
+        assertEquals("40", request.getParameter("age"));
     }
 
     @Test
@@ -126,7 +130,8 @@ class HttpRequestImplTest {
     @DisplayName("URI=/index.html")
     void getRequestURI(){
         //TODO#105  requestURI()를 검증 합니다.
-
+        // queryString(?id=...)을 제외한 경로만 반환되는지 확인
+        assertEquals("/index.html", request.getRequestURI());
     }
 
 }
